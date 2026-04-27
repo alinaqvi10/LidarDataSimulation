@@ -1,0 +1,32 @@
+experiment_name: "baseline"
+
+dataset:
+  name: standard_lidar       # key in dataset registry
+  root: ./data
+  config:
+    pc_subdir: ""            # sub-dir for point clouds  (empty = root)
+    gt_subdir: ground_truth  # sub-dir for shapefiles
+    pc_extensions:
+      - ".las"
+      - ".laz"
+    gt_suffix: ".shp"
+
+method:
+  name: fin3d                # key in method registry
+  params: {}
+
+preprocessing:
+  downsample:
+    strategy: none           # none | voxel | random
+    voxel_size: 0.10
+    keep_fraction: 0.5
+
+evaluation:
+  match_threshold: 2.0       # metres — GT ↔ detection match radius
+
+output:
+  dir: ./results
+  formats:
+    - console
+    - csv
+    - json
