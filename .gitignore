@@ -1,0 +1,6 @@
+# Python
+__pycache__/
+configs/experiments/*
+*.txt
+results/*
+!results/*.py
